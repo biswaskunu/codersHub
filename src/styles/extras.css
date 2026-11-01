@@ -1,0 +1,176 @@
+/* =========================================================
+   CODER'S HUB — shared extras: step links, path icons,
+   theme toggle, loading skeleton, 404 page
+   ========================================================= */
+
+/* Roadmap step resource links */
+.learning-page .step-text {
+  flex: 1;
+}
+
+.step-link {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid #444;
+  border-radius: 6px;
+  color: var(--cyan);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.step-link:hover {
+  border-color: var(--green);
+  color: var(--text);
+}
+
+/* Learning path card icon */
+.path-icon {
+  display: block;
+  margin: 0 auto;
+  color: var(--green);
+  font-size: 2rem;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1100;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid #444;
+  border-radius: 50%;
+  color: var(--text);
+  background: var(--card);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--green);
+  transform: translateY(-2px);
+}
+
+/* Route loading skeleton */
+.page-skeleton {
+  min-height: 100vh;
+  padding: 1.5rem max(1rem, 3vw);
+  background: var(--bg);
+}
+
+.sk {
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--card) 25%,
+    rgba(128, 128, 128, 0.25) 50%,
+    var(--card) 75%
+  );
+  background-size: 200% 100%;
+  animation: sk-shimmer 1.4s ease-in-out infinite;
+}
+
+.sk-bar {
+  height: 4rem;
+  margin-bottom: 2rem;
+}
+
+.sk-title {
+  height: 2.5rem;
+  width: min(28rem, 70%);
+  margin: 0 auto 2rem;
+}
+
+.sk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.5rem;
+}
+
+.sk-card {
+  height: 11rem;
+}
+
+@keyframes sk-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk {
+    animation: none;
+  }
+}
+
+/* 404 page */
+.notfound {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.notfound-code {
+  margin: 0;
+  color: var(--cyan);
+  font-size: clamp(4rem, 18vw, 9rem);
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 0 6px var(--cyan);
+}
+
+.notfound h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+}
+
+.notfound-text {
+  max-width: 32rem;
+  margin: 0;
+  color: var(--green);
+  line-height: 1.6;
+}
+
+.notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.nf-btn {
+  padding: 0.7rem 1.5rem;
+  border: 2px solid rgba(88, 164, 176, 0.94);
+  border-radius: 50px;
+  color: var(--text);
+  background: rgba(88, 164, 176, 0.26);
+  font-weight: 600;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.nf-btn:hover {
+  background: var(--cyan-dark);
+  color: #fff;
+  transform: translateY(-2px);
+}
