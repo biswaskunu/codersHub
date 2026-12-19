@@ -1,20 +1,16 @@
-import { useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { roadmaps } from '../data/roadmaps';
-import PathCard, { RoadmapModal } from '../components/learning/PathCard';
-import Footer from '../components/layout/Footer';
-import { filterRoadmaps } from '../utils/filters';
-import { useQueryParam } from '../hooks/useQueryParam';
-import '../styles/learning-paths.css';
+import { useMemo } from "react";
+import { Link } from "react-router-dom";
+import { roadmaps } from "../data/roadmaps";
+import PathCard, { RoadmapModal } from "../components/learning/PathCard";
+import Footer from "../components/layout/Footer";
+import { filterRoadmaps } from "../utils/filters";
+import { useQueryParam } from "../hooks/useQueryParam";
+import "../styles/learning-paths.css";
 
 export default function LearningPathsPage() {
-  const navigate = useNavigate();
-  // ?q=<search>&path=<roadmap id> keep the view shareable and refresh-safe.
-  const [query, setQuery] = useQueryParam('q');
-  const [activeId, setActiveId] = useQueryParam('path');
-
+  const [query, setQuery] = useQueryParam("q");
+  const [activeId, setActiveId] = useQueryParam("path");
   const filtered = useMemo(() => filterRoadmaps(roadmaps, query), [query]);
-
   const activeRoadmap = useMemo(
     () => roadmaps.find((item) => item.id === activeId) ?? null,
     [activeId],
@@ -22,50 +18,63 @@ export default function LearningPathsPage() {
 
   return (
     <div className="learning-page">
-      <header className="site-header">
-        <Link to="/" className="logo-link">
-          <h1 className="logo">CODER&apos;S HUB</h1>
+      <header className="subpage-nav">
+        <Link to="/" className="site-brand">
+          <span className="brand-mark">C.</span> CODER&apos;S HUB
         </Link>
-
-        <div className="search" role="search">
-          <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
-          <input
-            type="search"
-            className="search-bar"
-            placeholder="Search"
-            aria-label="Search learning paths"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </div>
-
-        <button type="button" className="back" onClick={() => navigate(-1)}>
-          Back
-        </button>
+        <nav aria-label="Main navigation">
+          <Link to="/roadmaps" aria-current="page">
+            Roadmaps
+          </Link>
+          <Link to="/playground">Playground</Link>
+        </nav>
+        <Link to="/" className="nav-back">
+          Home ↗
+        </Link>
       </header>
-
-      <main>
-        <section className="page-header">
-          <div className="container">
-            <h2>Explore Learning Paths</h2>
-            <p>Choose your journey and follow a structured roadmap to master a new skill.</p>
-          </div>
+      <main className="roadmaps-main">
+        <section className="roadmaps-heading">
+          <p className="eyebrow">
+            <span /> STRUCTURE YOUR NEXT STEP
+          </p>
+          <h1>
+            Choose a path.
+            <br />
+            <em>Build your foundation.</em>
+          </h1>
+          <p>
+            Curated learning roadmaps to help you move from concepts to
+            practical skills. Search for a topic and open a path to explore its
+            steps.
+          </p>
+          <label className="roadmap-search">
+            <span aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              placeholder="Search roadmaps, tools or topics"
+              aria-label="Search roadmaps"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+            <kbd>/</kbd>
+          </label>
         </section>
-
-        <section className="learning-paths-section container" aria-label="Learning paths">
+        <section className="roadmaps-results" aria-label="Roadmaps">
+          <div className="roadmaps-results-head">
+            <span>THE ROADMAP LIBRARY</span>
+            <span>{filtered.length.toString().padStart(2, "0")} PATHS</span>
+          </div>
           <div className="path-cards">
             {filtered.map((path) => (
               <PathCard key={path.id} path={path} onView={setActiveId} />
             ))}
           </div>
           {filtered.length === 0 && (
-            <p className="no-results">No learning paths match your search.</p>
+            <p className="no-results">No roadmaps match your search.</p>
           )}
         </section>
       </main>
-
-      <RoadmapModal roadmap={activeRoadmap} onClose={() => setActiveId('')} />
-
+      <RoadmapModal roadmap={activeRoadmap} onClose={() => setActiveId("")} />
       <Footer />
     </div>
   );

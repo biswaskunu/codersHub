@@ -1,0 +1,279 @@
+.playground-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.subpage-nav {
+  width: min(var(--content-width), calc(100% - 2 * var(--page-gutter)));
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  white-space: nowrap;
+}
+.brand-mark {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0;
+}
+.subpage-nav nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+.subpage-nav nav a,
+.nav-back {
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  transition: color var(--ease-standard);
+}
+.subpage-nav nav a:hover,
+.subpage-nav nav a[aria-current="page"],
+.nav-back:hover {
+  color: var(--color-accent);
+}
+.playground-main {
+  width: min(var(--content-width), calc(100% - 2 * var(--page-gutter)));
+  margin: 0 auto;
+}
+.playground-hero {
+  padding: clamp(4.5rem, 9vw, 8rem) 0 2.5rem;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1.6rem;
+  color: var(--color-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+.eyebrow > span {
+  width: 25px;
+  height: 1px;
+  background: var(--color-accent);
+}
+.playground-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+}
+.playground-index,
+.question-label {
+  margin: 0 0 1rem;
+  color: var(--color-subtle);
+  font: 0.7rem var(--font-mono);
+  letter-spacing: 0.08em;
+}
+.playground-hero h1 {
+  margin: 0;
+  font: 400 clamp(3.2rem, 8vw, 6.8rem)/0.98 var(--font-display);
+  letter-spacing: -0.065em;
+}
+.playground-hero h1 em,
+.section-intro h2 em {
+  color: var(--color-accent);
+  font-weight: 400;
+}
+.playground-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 99px;
+  color: var(--color-muted);
+  font: 0.62rem var(--font-mono);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+.playground-lede {
+  max-width: 570px;
+  margin: 2rem 0 2.25rem;
+  color: var(--color-muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.playground-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-subtle);
+  font: 0.65rem var(--font-mono);
+  letter-spacing: 0.08em;
+}
+.playground-preview {
+  margin: 3rem 0 7rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.preview-topline,
+.preview-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--color-subtle);
+  font: 0.65rem var(--font-mono);
+  letter-spacing: 0.08em;
+}
+.preview-question {
+  max-width: 760px;
+  margin: 3rem auto 2rem;
+  text-align: center;
+}
+.preview-question h2 {
+  margin: 0;
+  font: 400 clamp(1.5rem, 4vw, 2.6rem)/1.2 var(--font-display);
+}
+.preview-options {
+  max-width: 760px;
+  margin: 0 auto 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.preview-options > div {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 54px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+.preview-options > div span {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  color: var(--color-accent);
+  font: 0.72rem var(--font-mono);
+}
+.preview-bottom {
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+.preview-bottom span:first-child {
+  color: var(--color-accent);
+}
+.playground-how {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 8vw, 7rem);
+  padding: 0 0 6rem;
+}
+.section-intro h2 {
+  margin: 0;
+  font: 400 clamp(2.6rem, 5vw, 4.5rem)/1.03 var(--font-display);
+  letter-spacing: -0.045em;
+}
+.match-rules {
+  border-top: 1px solid var(--color-border);
+}
+.match-rule {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.match-rule > span {
+  color: var(--color-accent);
+  font: 0.75rem var(--font-mono);
+}
+.match-rule h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.match-rule p {
+  max-width: 470px;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.playground-footnote {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-subtle);
+  font: 0.65rem var(--font-mono);
+  letter-spacing: 0.08em;
+}
+.playground-footnote a {
+  color: var(--color-accent);
+}
+@media (max-width: 680px) {
+  .subpage-nav {
+    min-height: 68px;
+    flex-wrap: wrap;
+    padding: 0.8rem 0;
+  }
+  .subpage-nav nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    padding: 0.25rem 0 0.45rem;
+  }
+  .playground-heading-row {
+    display: block;
+  }
+  .playground-status {
+    margin-top: 1.5rem;
+  }
+  .playground-preview {
+    margin-bottom: 5rem;
+  }
+  .preview-options {
+    grid-template-columns: 1fr;
+  }
+  .preview-bottom {
+    flex-direction: column;
+  }
+  .playground-how {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .playground-footnote {
+    flex-direction: column;
+  }
+}

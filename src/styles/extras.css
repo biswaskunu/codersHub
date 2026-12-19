@@ -174,3 +174,9 @@
   color: #fff;
   transform: translateY(-2px);
 }
+
+/* Editorial 404 treatment, matching the shared theme. */
+.notfound-code { color: var(--color-accent); text-shadow: none; font-family: var(--font-display); }
+.notfound-text { color: var(--color-muted); }
+.nf-btn { border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); color: var(--color-text); background: var(--color-surface); }
+.nf-btn:hover { border-color: var(--color-accent); color: var(--color-accent); background: var(--color-surface-raised); }
